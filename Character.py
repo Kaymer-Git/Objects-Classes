@@ -21,6 +21,39 @@ class Character:
             target.health -= self.attack_power
             if target.health < 0:
                 target.health = 0
-        print(f"{self.name} attacks {target}, {target}'s health: {target.health}")
-        if target.health == 0:
-            print(f"{target} was knocked out.")
+            print(f"{self.name} attacks {target}, {target}'s health: {target.health}")
+            if target.health == 0:
+                print(f"{target} was knocked out.")
+
+    def use_potion(self):
+        print(f"Health: {self.health}, Potion count: {self.potions}.")
+        if (self.health == 0 or self.health == 100 or self.potions == 0):
+            print("A character who is knocked out, already at full health, or out of potions cannot use one.")
+        else:
+            self.potions -= 1
+            self.health += 25
+            if self.health > 100:
+                self.health = 100
+        print(f"Health: {self.health}, Potion count: {self.potions}.")
+
+    def train(self):
+        if self.health == 0:
+            print("Need to rest before training")
+        else:
+            self.attack_power += 5
+            if self.attack_power > 50:
+                self.attack_power = 50
+        print(f"Attack power: {self.attack_power}")
+
+    def rest(self):
+        self.health += 30
+        if self.health > 100:
+            self.health = 100
+        print(f"Health: {self.health}/100")
+
+    def change_name(self, new_name):
+        temporary_name = new_name.strip()
+        if temporary_name == "":
+            print("Can't use this name")
+        else:
+            self.name = temporary_name
