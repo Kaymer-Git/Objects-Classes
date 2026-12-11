@@ -57,3 +57,18 @@ class Character:
             print("Can't use this name")
         else:
             self.name = temporary_name
+
+    def change_role(self, new_role):
+        temperary_role = new_role
+        temperary_role = temperary_role.strip()
+        temperary_role = temperary_role.lower()
+        if temperary_role == "warrior" or temperary_role == "mage" or temperary_role == "archer":
+            self.role = temperary_role
+        else:
+            print("error")
+
+    def change_attack_power(self, new_power):
+        if new_power > 0 and new_power <= 50:
+            self.attack_power = new_power
+        else:
+            print("error")
