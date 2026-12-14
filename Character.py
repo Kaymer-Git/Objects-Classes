@@ -10,23 +10,25 @@ class Character:
     def show_info(self):
         print("Name: " + self.name)
         print("Role: " + self.role)
-        print("Health: " + self.health + "/100")
-        print("Attack_power: " + self.attack_power)
-        print("Potions: " + self.potions)
+        print(f"Health: {self.health} /100")
+        print(f"Attack_power: {self.attack_power}")
+        print(f"Potions: {self.potions}")
 
     def attack(self, target):
         if target.health == 0:
-            print(f"Can't attack {target}, it has zero health")
+            print(f"Can't attack {target.name}, it has zero health")
+        elif self.health == 0:
+            print(f"Can't attack {target.name}, {self.name} has zero health")
         else:
             target.health -= self.attack_power
             if target.health < 0:
                 target.health = 0
-            print(f"{self.name} attacks {target}, {target}'s health: {target.health}")
+            print(f"{self.name} attacks {target.name}, {target.name}'s health: {target.health}")
             if target.health == 0:
-                print(f"{target} was knocked out.")
+                print(f"{target.name} was knocked out.")
 
     def use_potion(self):
-        print(f"Health: {self.health}, Potion count: {self.potions}.")
+        print(f"{self.name} Health: {self.health}, Potion count: {self.potions}.")
         if (self.health == 0 or self.health == 100 or self.potions == 0):
             print("A character who is knocked out, already at full health, or out of potions cannot use one.")
         else:
@@ -34,7 +36,7 @@ class Character:
             self.health += 25
             if self.health > 100:
                 self.health = 100
-        print(f"Health: {self.health}, Potion count: {self.potions}.")
+        print(f"{self.name} Health: {self.health}, Potion count: {self.potions}.")
 
     def train(self):
         if self.health == 0:
@@ -43,13 +45,13 @@ class Character:
             self.attack_power += 5
             if self.attack_power > 50:
                 self.attack_power = 50
-        print(f"Attack power: {self.attack_power}")
+        print(f"{self.name} Attack power: {self.attack_power}")
 
     def rest(self):
         self.health += 30
         if self.health > 100:
             self.health = 100
-        print(f"Health: {self.health}/100")
+        print(f"{self.name} Health: {self.health}/100")
 
     def change_name(self, new_name):
         temporary_name = new_name.strip()
