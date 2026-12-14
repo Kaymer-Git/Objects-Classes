@@ -124,3 +124,18 @@ while exit == False:
             # finish the else statement
             continue
 print("THE END")
+
+# What is the name of your class? Which three variables refer to objects created from it?
+# Character. nova, ember, and ash
+
+# In nova.attack(ember), which object is self and which object is target?
+# nova is self and ember is target
+
+# Why does Ash’s health stay the same when Nova attacks Ember?
+# Because there are no action do to object ash
+
+# What happens if a character with 10 health takes 25 damage?
+# It's health becomes 0
+
+# After nova.change_name("Blaze"), why does the menu display Blaze even though the variable is still called nova?
+# Because it only changes the name in the object, not the object itself
